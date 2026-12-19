@@ -61,7 +61,10 @@ public class Main {
         }
 
         System.out.println();
-        System.out.println("Ergebnis: " + points + " von " + quiz.getQuestionCount() + " Punkten.");
+            int percentage = points * 100 / quiz.getQuestionCount();
+
+            System.out.println("Ergebnis: " + points + " von "
+                    + quiz.getQuestionCount() + " Punkten (" + percentage + " %)");
             scores.put(player, points);
         }
 
