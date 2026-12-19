@@ -17,3 +17,12 @@ Dieses Repository ist das Semesterprojekt in Konfigurationsmanagement. Es dient 
 ## Weiterentwickeln
 
 Die offenen Aufgaben stehen in [ISSUES.md](ISSUES.md).
+
+## Projekt in IntelliJ IDEA öffnen und starten
+
+1. Das Repository von GitHub klonen.
+2. Das geklonte Projekt in IntelliJ IDEA öffnen.
+3. Warten, bis die Gradle-Synchronisierung abgeschlossen ist.
+4. Die Datei `Main.java` öffnen.
+5. Die Anwendung über den grünen Run-Button starten.
+6. Das Quiz in der Konsole durchspielen.
