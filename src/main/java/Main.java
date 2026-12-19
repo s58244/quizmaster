@@ -1,5 +1,7 @@
 import java.util.List;
 import java.util.Scanner;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 /**
  * Startpunkt des Programms: stellt alle Fragen nacheinander
@@ -11,11 +13,30 @@ public class Main {
         Quiz quiz = createQuiz();
         Scanner scanner = new Scanner(System.in);
 
+        System.out.print("Wie viele Spieler nehmen teil? ");
+        int playerCount = scanner.nextInt();
+        scanner.nextLine();
+
+        ArrayList<String> players = new ArrayList<>();
+
+        for (int i = 0; i < playerCount; i++) {
+            System.out.print("Name von Spieler " + (i + 1) + ": ");
+            String name = scanner.nextLine();
+            players.add(name);
+        }
+
         System.out.println("=== " + quiz.getTitle() + " ===");
         System.out.println("Es gibt " + quiz.getQuestionCount() + " Fragen.");
 
-        int points = 0;
-        int number = 1;
+        HashMap<String, Integer> scores = new HashMap<>();
+
+        for (String player : players) {
+
+            System.out.println();
+            System.out.println("=== Spieler: " + player + " ===");
+
+            int points = 0;
+            int number = 1;
 
         for (Question question : quiz.getQuestions()) {
             System.out.println();
@@ -41,7 +62,18 @@ public class Main {
 
         System.out.println();
         System.out.println("Ergebnis: " + points + " von " + quiz.getQuestionCount() + " Punkten.");
+            scores.put(player, points);
+        }
+
         scanner.close();
+        System.out.println();
+        System.out.println("=== Rangliste ===");
+
+        scores.entrySet().stream()
+                .sorted((a, b) -> Integer.compare(b.getValue(), a.getValue()))
+                .forEach(entry ->
+                        System.out.println(entry.getKey() + ": " + entry.getValue() + " Punkte")
+                );
     }
 
     /**
